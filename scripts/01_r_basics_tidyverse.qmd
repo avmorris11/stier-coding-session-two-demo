@@ -66,7 +66,7 @@ Good object names are short, lowercase, and use underscores between words, like 
 Create an object called `tank_name` that stores the text `"Stier Lab reef tank"`. Text always goes inside quotation marks. Then print it.
 
 ```{r}
-tank_name <- ____
+tank_name <- "Stier Lab reef tank"
 tank_name
 ```
 
@@ -99,7 +99,7 @@ class(tank$datetime)
 What type is the `date` column? Fill in the blank, then run the chunk.
 
 ```{r}
-class(tank$____)
+class(tank$date)
 ```
 
 **Answer:**
@@ -141,11 +141,11 @@ Math on a vector happens to **every value at once**. This converts all four temp
 Convert the **whole** `temperature` column to Celsius, and save it as `temp_c`. Then find its average.
 
 ```{r}
-temp_c <- (tank$____ - 32) * 5 / 9
+temp_c <- (tank$temperature - 32) * 5 / 9
 mean(temp_c)
 ```
 
-**Answer:** The average temperature in Celsius is
+**Answer:** The average temperature in Celsius is 25.77493
 
 ## Part 5: Comparisons and logicals
 
@@ -174,11 +174,11 @@ mean(temps > 78.5)
 How many readings in `tank` were **above 79 degrees**? What proportion of all readings is that?
 
 ```{r}
-sum(tank$temperature > ____)
-mean(tank$temperature > ____)
+sum(tank$temperature > 79)
+mean(tank$temperature > 79)
 ```
 
-**Answer:**
+**Answer:** 119, 5.6%
 
 ## Part 6: Functions and arguments
 
@@ -210,10 +210,10 @@ mean(readings, na.rm = TRUE)
 Round the average **temperature** to one decimal place.
 
 ```{r}
-round(mean(tank$temperature), digits = ____)
+round(mean(tank$temperature), digits = 1)
 ```
 
-**Answer:**
+**Answer:** 78.4
 
 ## Part 7: Tidy data
 
@@ -256,7 +256,7 @@ The **dplyr** package (part of the tidyverse) has one function, or "verb," for e
 ### `select()`: pick columns
 
 ```{r}
-tank %>%
+tank_test<-tank %>%
   select(datetime, temperature, heater_watts)
 ```
 
@@ -297,10 +297,10 @@ Hint: dates go in quotation marks, like `"2026-10-21"`, and "equal to" is `==`.
 
 ```{r}
 tank %>%
-  filter(date == ____)
+  filter(date == "2026-10-21")
 ```
 
-**Answer:**
+**Answer:** 139
 
 ### `group_by()` and `summarize()`: summarize each group
 
@@ -319,11 +319,11 @@ Which day had the **highest** average oxidation reduction potential (`orp`)? Fil
 ```{r}
 tank %>%
   group_by(date) %>%
-  summarize(mean_orp = mean(____)) %>%
-  arrange(desc(____))
+  summarize(mean_orp = mean(orp)) %>%
+  arrange(desc(mean_orp))
 ```
 
-**Answer:**
+**Answer:** October 19th
 
 ## Part 10: The grammar of graphics
 
